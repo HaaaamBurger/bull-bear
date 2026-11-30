@@ -17,9 +17,9 @@ export function MarketMoodBadge() {
   const forecast = player.cards.macroForecast;
   const mood = moodOf(market.sentiment);
   return (
-    <div className={styles.stat}>
+    <div className={`${styles.stat} ${styles.wideStat}`}>
       <span className={styles.label}>{t().HUD_TEXTS.market}</span>
-      <div className={styles.market}>
+      <div className={`${styles.value} ${styles.market}`}>
         <Badge tone={PHASE_TONES[market.phase]}>{t().PHASE_LABELS[market.phase]}</Badge>
         <Badge tone={MOOD_TONES[mood]}>{t().MOOD_LABELS[mood]}</Badge>
         {forecast && (

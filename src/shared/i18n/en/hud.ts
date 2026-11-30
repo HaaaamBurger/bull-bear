@@ -7,10 +7,12 @@ export const HUD_TEXTS: Dictionary['HUD_TEXTS'] = {
   inflationHint:
     'Annual inflation. Your expenses and life events get this much pricier every month — your salary doesn’t.',
   perYear: '/yr',
+  interestRate: 'Rate',
+  interestRateHint:
+    'Central bank rate. It rises when inflation is high: stocks get cheaper (indebted companies most), inflation slows down and cash earns more interest.',
   goal: 'Goal',
-  goalCaption: 'net worth',
-  goalOf: 'of',
-  date: 'Date',
+  goalRemaining: 'Left',
+  goalThisMonth: 'this month',
   market: 'Market',
   finances: 'Finances',
   soundIcon: '♪',
@@ -49,6 +51,7 @@ export const TOAST_TEXTS: Dictionary['TOAST_TEXTS'] = {
   salary: 'Salary',
   passive: 'Dividends & rent',
   taxes: 'Dividend tax',
+  cashInterest: 'Interest on cash',
   expenses: 'Expenses & loans',
   earningsTitle: 'Earnings from your portfolio',
 };

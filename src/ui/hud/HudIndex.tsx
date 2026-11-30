@@ -17,10 +17,8 @@ export function HudIndex() {
     >
       <span className={styles.label}>{t().INDEX_TEXTS.hudLabel}</span>
       <span className={`${styles.value} ${styles.indexValue}`}>
-        <span className={styles.indexPoints}>{formatIndexPoints(value)}</span>
-        <small className={`${styles.indexChange} ${toneOf(dayChange)}`}>
-          {formatSignedPercent(dayChange)}
-        </small>
+        <span>{formatIndexPoints(value)}</span>
+        <small className={toneOf(dayChange)}>{formatSignedPercent(dayChange)}</small>
       </span>
     </button>
   );

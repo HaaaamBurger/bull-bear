@@ -7,10 +7,12 @@ export const HUD_TEXTS = {
   inflationHint:
     'Річна інфляція. Щомісяця на стільки дорожчають ваші витрати й життєві події, а зарплата — ні.',
   perYear: '/рік',
+  interestRate: 'Ставка',
+  interestRateHint:
+    'Облікова ставка центробанку. Росте, коли інфляція висока: акції дешевшають (особливо в боргових компаніях), інфляція сповільнюється, а готівка приносить більше відсотків.',
   goal: 'Ціль',
-  goalCaption: 'капітал',
-  goalOf: 'з',
-  date: 'Дата',
+  goalRemaining: 'Залишилось',
+  goalThisMonth: 'за місяць',
   market: 'Ринок',
   finances: 'Фінанси',
   soundIcon: '♪',
@@ -50,5 +52,6 @@ export const TOAST_TEXTS = {
   passive: 'Дивіденди й оренда',
   expenses: 'Витрати й кредити',
   taxes: 'Податок на дивіденди',
+  cashInterest: 'Відсотки на готівку',
   earningsTitle: 'Звіт компанії з вашого портфеля',
 } as const;

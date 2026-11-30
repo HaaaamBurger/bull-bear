@@ -1,0 +1,120 @@
+.banner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 22px;
+  padding: 8px 16px 18px;
+  background: var(--color-panel);
+  border: var(--pixel) solid var(--color-accent);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+}
+
+.worth {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.worthValue {
+  font-family: var(--font-display);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.trackWrap {
+  padding: 0 14px 0 0;
+}
+
+.track {
+  position: relative;
+  height: 22px;
+  background: var(--color-shadow);
+  border: var(--pixel) solid var(--color-border);
+}
+
+.fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--color-accent) 0 10px, #e0b020 10px 13px);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  transition: width 400ms steps(10);
+}
+
+.milestone {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  background: var(--color-border);
+}
+
+.reached {
+  background: var(--color-up);
+}
+
+.milestoneLabel {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.reached .milestoneLabel {
+  color: var(--color-up);
+}
+
+.flag {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-accent);
+  text-shadow: 2px 2px 0 var(--color-shadow);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.percent {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-accent);
+}
+
+.detail {
+  font-size: 12px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .banner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .trackWrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .summary {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

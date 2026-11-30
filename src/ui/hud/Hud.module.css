@@ -1,84 +1,147 @@
 .hud {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 28px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
   background: var(--color-panel);
   border: var(--pixel) solid var(--color-border);
   box-shadow: 4px 4px 0 var(--color-shadow);
   padding: 10px 14px;
 }
 
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+
 .logo {
+  margin: 0;
   font-family: var(--font-display);
   font-size: 15px;
   color: var(--color-accent);
 }
 
-.stat,
 .date {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-width: 110px;
+  gap: 4px;
+  min-width: 170px;
 }
 
-.date {
-  min-width: 150px;
-}
-
-.label {
-  font-family: var(--font-pixel);
-  font-size: 13px;
-  color: var(--color-muted);
+.dateLine {
   display: flex;
-  gap: 8px;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.pausedMark {
-  color: var(--color-accent);
-  animation: blink 1s steps(2) infinite;
-}
-
-.value {
-  font-size: 18px;
+.dateValue {
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.caption {
+.pausedMark {
+  font-family: var(--font-pixel);
   font-size: 13px;
+  color: var(--color-accent);
+  animation: blink 1s steps(2) infinite;
+}
+
+.caption {
+  font-size: 12px;
   color: var(--color-muted);
 }
 
-.controls {
+.controls,
+.menu {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
+}
+
+.controls > button,
+.menu button {
+  min-width: 40px;
+}
+
+.menu {
+  margin-left: auto;
 }
 
 .pulse {
   animation: pulse 1.2s ease-in-out infinite;
 }
 
-.goal {
-  flex: 1;
-  min-width: 200px;
+.stats {
+  --stat-gutter: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  margin-left: calc(-1 * var(--stat-gutter));
+  padding-top: 10px;
+  border-top: 2px dashed var(--color-border);
+  clip-path: inset(0 0 0 var(--stat-gutter));
+}
+
+.stat {
+  flex: 1 1 120px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
+  padding: 0 14px;
+  border-left: 2px dashed var(--color-border);
+}
+
+.wideStat {
+  flex: 2 1 230px;
+}
+
+.label {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.value {
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.indexButton {
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.indexButton:hover .label,
+.indexButton:focus-visible .label {
+  color: var(--color-accent);
+}
+
+.indexValue {
+  gap: 8px;
+}
+
+.indexValue small {
+  font-size: 13px;
 }
 
 .market {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
-}
-
-.menu {
-  display: flex;
-  gap: 6px;
 }
 
 @keyframes blink {
@@ -93,56 +156,12 @@
   }
 }
 
-.indexButton {
-  background: none;
-  border: 2px solid transparent;
-  color: inherit;
-  text-align: left;
-  padding: 2px 6px;
-  cursor: pointer;
-}
+@media (max-width: 700px) {
+  .menu {
+    margin-left: 0;
+  }
 
-.indexButton:hover {
-  border-color: var(--color-border);
-}
-
-.indexButton small {
-  font-size: 12px;
-}
-
-.indexValue {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.indexPoints {
-  min-width: 9ch;
-}
-
-.indexChange {
-  min-width: 7ch;
-}
-
-.group {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.finances {
-  flex: 1;
-  min-width: 420px;
-  padding: 0 18px;
-  border-left: 2px dashed var(--color-border);
-  border-right: 2px dashed var(--color-border);
-}
-
-@media (max-width: 900px) {
-  .finances {
-    min-width: 0;
-    padding: 0;
-    border: none;
+  .stat {
+    flex-basis: 40%;
   }
 }

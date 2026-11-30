@@ -66,6 +66,7 @@ export const NEWS_HEADLINES: Dictionary['NEWS_HEADLINES'] = {
   'market-rate-cut': 'Central bank cuts interest rates',
   'market-rate-hike': 'Central bank raises interest rates',
   'market-inflation-high': 'Inflation comes in above forecasts',
+  'market-inflation-cooling': 'Inflation cools below forecasts',
   'market-gdp-growth': 'GDP grows faster than expected',
   'market-trade-war': 'Trade war between major economies escalates',
   'market-foreign-investors': 'Foreign investors return to the market',

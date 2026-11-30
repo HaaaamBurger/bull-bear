@@ -20,9 +20,17 @@ export function buildPaydayToast(settlement: MonthlySettlement): Toast {
       { label: t().TOAST_TEXTS.salary, value: formatSignedMoney(settlement.salary) },
       { label: t().TOAST_TEXTS.passive, value: formatSignedMoney(passive), tone: 'up' },
       { label: t().TOAST_TEXTS.expenses, value: formatSignedMoney(-expenses), tone: 'down' },
+      ...interestLines(settlement),
       ...taxLines(settlement),
     ],
   };
+}
+
+function interestLines(settlement: MonthlySettlement): Toast['lines'] {
+  if (settlement.cashInterest <= 0) return [];
+  return [
+    { label: t().TOAST_TEXTS.cashInterest, value: formatSignedMoney(settlement.cashInterest), tone: 'up' },
+  ];
 }
 
 function taxLines(settlement: MonthlySettlement): Toast['lines'] {

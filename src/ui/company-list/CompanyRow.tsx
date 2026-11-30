@@ -1,14 +1,17 @@
 import { useMemo } from 'react';
-import { dayChange, type Company } from '@/game';
+import { dayChange, type Company, type NewsTone } from '@/game';
 import { Sparkline } from '@/shared/components';
 import { formatPrice, formatSignedPercent, toneOf } from '@/shared/format';
+import { EARNINGS_TONE_CLASS_KEYS } from '../shared/earningsTones';
 import styles from './CompanyList.module.css';
 import { COMPANY_LIST_TEXTS, SPARKLINE_DAYS } from './companyList.constants';
+import { EarningsMark } from './EarningsMark';
 
 export type CompanyRowFlags = {
   isSelected: boolean;
   isHighlighted: boolean;
   isInFreshNews: boolean;
+  freshEarningsTone: NewsTone | null;
   ownedQuantity: number;
 };
 
@@ -22,6 +25,7 @@ function rowClassName(flags: CompanyRowFlags): string {
   const classes = [styles.row];
   if (flags.isSelected) classes.push(styles.selected);
   if (flags.isHighlighted) classes.push(styles.highlighted);
+  if (flags.freshEarningsTone) classes.push(styles[EARNINGS_TONE_CLASS_KEYS[flags.freshEarningsTone]]);
   return classes.join(' ');
 }
 
@@ -38,10 +42,14 @@ export function CompanyRow({ company, flags, onSelect }: CompanyRowProps) {
       <button type="button" className={rowClassName(flags)} onClick={() => onSelect(company.id)}>
         <span className={styles.ticker}>
           {company.ticker}
-          {flags.isInFreshNews && (
-            <span className={styles.newsMark} title={COMPANY_LIST_TEXTS.inNews}>
-              {COMPANY_LIST_TEXTS.newsMark}
-            </span>
+          {flags.freshEarningsTone ? (
+            <EarningsMark tone={flags.freshEarningsTone} />
+          ) : (
+            flags.isInFreshNews && (
+              <span className={styles.newsMark} title={COMPANY_LIST_TEXTS.inNews}>
+                {COMPANY_LIST_TEXTS.newsMark}
+              </span>
+            )
           )}
         </span>
         <Sparkline values={closes} isRising={isRising} />

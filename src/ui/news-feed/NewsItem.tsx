@@ -2,6 +2,7 @@ import type { NewsTone } from '@/game';
 import { Badge } from '@/shared/components';
 import { t } from '@/shared/i18n';
 import { formatShortTradingDate, type ValueTone } from '@/shared/format';
+import { EARNINGS_TONE_CLASS_KEYS } from '../shared/earningsTones';
 import styles from './NewsFeed.module.css';
 import type { NewsFeedEntry } from './useNewsFeed';
 
@@ -13,13 +14,20 @@ type NewsItemProps = {
   onHover: (newsId: string | null) => void;
 };
 
+function itemClassName({ news, isFresh, isEarnings }: NewsFeedEntry): string {
+  const classes = [styles.item];
+  if (isFresh) classes.push(styles.fresh);
+  if (isEarnings) classes.push(styles[EARNINGS_TONE_CLASS_KEYS[news.tone]]);
+  return classes.join(' ');
+}
+
 export function NewsItem({ entry, onOpen, onHover }: NewsItemProps) {
   const { news } = entry;
   return (
     <li>
       <button
         type="button"
-        className={`${styles.item} ${entry.isFresh ? styles.fresh : ''}`}
+        className={itemClassName(entry)}
         onClick={() => onOpen(entry)}
         onMouseEnter={() => onHover(news.id)}
         onMouseLeave={() => onHover(null)}

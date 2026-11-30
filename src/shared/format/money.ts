@@ -33,6 +33,12 @@ export function formatSignedPercent(ratio: number): string {
   return `${sign}${(ratio * PERCENT_FACTOR).toFixed(PERCENT_DECIMALS)}%`;
 }
 
+const RATE_DECIMALS = 2;
+
+export function formatRate(ratio: number): string {
+  return `${(ratio * PERCENT_FACTOR).toFixed(RATE_DECIMALS)}%`;
+}
+
 export function formatPercent(ratio: number): string {
   return `${(ratio * PERCENT_FACTOR).toFixed(PERCENT_DECIMALS)}%`;
 }

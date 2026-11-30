@@ -7,6 +7,8 @@ import {
   MAX_INFLATION_RATE,
   MIN_INFLATION_RATE,
   MONTHS_PER_YEAR,
+  NEUTRAL_INTEREST_RATE,
+  RATE_INFLATION_EFFECT,
 } from '../config';
 import { roundMoney } from '../math';
 import type { Rng } from '../random/rng';
@@ -20,14 +22,24 @@ export function monthlyInflationFactor(annualRate: number): number {
   return (1 + annualRate) ** (1 / MONTHS_PER_YEAR);
 }
 
-export function nextInflationRate(current: number, phase: MarketPhase, rng: Rng): number {
-  const drift = (INFLATION_TARGET_BY_PHASE[phase] - current) * INFLATION_ADJUSTMENT_SPEED;
+export function inflationPullFor(phase: MarketPhase, interestRate: number): number {
+  return INFLATION_TARGET_BY_PHASE[phase] - RATE_INFLATION_EFFECT * (interestRate - NEUTRAL_INTEREST_RATE);
+}
+
+export function nextInflationRate(
+  current: number,
+  phase: MarketPhase,
+  rng: Rng,
+  interestRate = NEUTRAL_INTEREST_RATE,
+): number {
+  const drift = (inflationPullFor(phase, interestRate) - current) * INFLATION_ADJUSTMENT_SPEED;
   const noise = rng.nextNormal() * INFLATION_NOISE;
   return Math.min(MAX_INFLATION_RATE, Math.max(MIN_INFLATION_RATE, current + drift + noise));
 }
 
 export function applyMonthlyInflation(state: GameState, rng: Rng): GameState {
-  const inflationRate = nextInflationRate(state.economy.inflationRate, state.market.phase, rng);
+  const { phase, interestRate } = state.market;
+  const inflationRate = nextInflationRate(state.economy.inflationRate, phase, rng, interestRate);
   const factor = monthlyInflationFactor(inflationRate);
   return {
     ...state,

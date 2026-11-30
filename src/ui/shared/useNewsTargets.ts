@@ -1,8 +1,16 @@
 import { useMemo } from 'react';
-import { absoluteTick, isCompanyTargeted, TICKS_PER_DAY, type Company, type NewsEvent } from '@/game';
+import {
+  absoluteTick,
+  isCompanyTargeted,
+  TICKS_PER_DAY,
+  type Company,
+  type NewsEvent,
+  type NewsTone,
+} from '@/game';
 import { useGameStore } from '@/store/game.store';
 import { useActiveGame } from '@/store/hooks';
 import { selectHighlightedNews } from '@/store/selectors';
+import { latestEarningsTones } from './earningsTones';
 
 function targetedCompanyIds(news: NewsEvent[], companies: Company[]): Set<string> {
   const ids = companies
@@ -24,14 +32,22 @@ export function useNowTick(): number {
   return absoluteTick({ month, day, tickInDay });
 }
 
-export function useFreshNewsCompanyIds(): Set<string> {
-  const { news, market } = useActiveGame();
+function useFreshNews(): NewsEvent[] {
+  const { news } = useActiveGame();
   const nowTick = useNowTick();
   const dayTick = nowTick - (nowTick % TICKS_PER_DAY);
-  return useMemo(() => {
-    const fresh = news.history.filter((item) => isFreshNews(item, dayTick));
-    return targetedCompanyIds(fresh, market.companies);
-  }, [news.history, market.companies, dayTick]);
+  return useMemo(() => news.history.filter((item) => isFreshNews(item, dayTick)), [news.history, dayTick]);
+}
+
+export function useFreshNewsCompanyIds(): Set<string> {
+  const { market } = useActiveGame();
+  const fresh = useFreshNews();
+  return useMemo(() => targetedCompanyIds(fresh, market.companies), [fresh, market.companies]);
+}
+
+export function useFreshEarningsTones(): Map<string, NewsTone> {
+  const fresh = useFreshNews();
+  return useMemo(() => latestEarningsTones(fresh), [fresh]);
 }
 
 export function useHighlightedCompanyIds(): Set<string> {

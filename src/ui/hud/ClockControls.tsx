@@ -13,6 +13,7 @@ export function ClockControls() {
   return (
     <div className={styles.controls} role="group" aria-label={t().CLOCK_TEXTS.speedLabel}>
       <Button
+        size="small"
         className={isPaused ? styles.pulse : ''}
         variant={isPaused ? 'primary' : 'ghost'}
         sound="toggle"

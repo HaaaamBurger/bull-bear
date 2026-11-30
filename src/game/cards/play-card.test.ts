@@ -170,12 +170,13 @@ describe('hedge card', () => {
 
 describe('leverage card', () => {
   it('lends cash now and takes it back with interest later', () => {
-    const game = withPlayer(withHand(buildGame(), ['LEVERAGE']), {
+    const base = withPlayer(withHand(buildGame(), ['LEVERAGE']), {
       cash: 0,
       salary: 0,
       expenses: [],
       liabilities: [],
     });
+    const game = { ...base, market: { ...base.market, interestRate: 0 } };
     const { state, outcome } = play(game);
     if (outcome.type !== 'LEVERAGE') throw new Error('wrong outcome');
     expect(outcome.amount).toBe(LEVERAGE_AMOUNT.min);

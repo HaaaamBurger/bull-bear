@@ -3,6 +3,7 @@ import {
   INITIAL_PRICE_DEVIATION,
   MIN_EPS,
   MOOD_THRESHOLDS,
+  NEUTRAL_INTEREST_RATE,
   SENTIMENT_WINDOW_DAYS,
 } from '../config';
 import { roundMoney } from '../math';
@@ -38,6 +39,7 @@ export function createMarket(seeds: CompanySeed[], sectors: Sector[], rng: Rng):
     phase: INITIAL_PHASE,
     presetNextPhase: null,
     sentiment: 0,
+    interestRate: NEUTRAL_INTEREST_RATE,
   };
 }
 
@@ -108,7 +110,10 @@ function moveCompanyTick(
 ): Company {
   const sector = findSector(context.sectors, company.sectorId);
   const newsImpact = totalNewsImpactOn(company, sector, context.activeNews, context.nowTick);
-  const price = nextTickPrice({ company, sector, phase: market.phase, newsImpact }, rng);
+  const price = nextTickPrice(
+    { company, sector, phase: market.phase, interestRate: market.interestRate, newsImpact },
+    rng,
+  );
   const tick = { clock: context.clock, previousPrice: company.price, price, wick: randomWick(rng) };
   const history = appendTickToHistory(company.history, tick);
   return { ...company, price, history };

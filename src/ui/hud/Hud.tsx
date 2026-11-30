@@ -1,9 +1,8 @@
 import { AnimatedValue } from '@/shared/components';
 import { t } from '@/shared/i18n';
-import { formatMoney, formatPercent, formatSignedMoney, toneOf } from '@/shared/format';
+import { formatMoney, formatPercent, formatRate, formatSignedMoney, toneOf } from '@/shared/format';
 import { useActiveGame, useFinancialSummary } from '@/store/hooks';
 import { ClockControls } from './ClockControls';
-import { GoalMeter } from './GoalMeter';
 import { GameDate } from './GameDate';
 import styles from './Hud.module.css';
 import { HudIndex } from './HudIndex';
@@ -12,35 +11,38 @@ import { HudStat } from './HudStat';
 import { MarketMoodBadge } from './MarketMoodBadge';
 
 export function Hud() {
-  const { player, economy } = useActiveGame();
+  const { player, economy, market } = useActiveGame();
   const { cashFlow } = useFinancialSummary();
+  const texts = t().HUD_TEXTS;
 
   return (
     <header className={styles.hud}>
-      <div className={styles.group}>
+      <div className={styles.topRow}>
         <h1 className={styles.logo}>{t().APP_TITLE}</h1>
         <GameDate />
         <ClockControls />
+        <HudMenu />
       </div>
-      <div className={`${styles.group} ${styles.finances}`}>
+      <div className={styles.stats}>
         <HudStat
-          label={t().HUD_TEXTS.cash}
+          label={texts.cash}
           value={<AnimatedValue value={player.cash} format={formatMoney} formatDelta={formatSignedMoney} />}
           tone={toneOf(Math.min(0, player.cash))}
         />
-        <HudStat label={t().HUD_TEXTS.cashFlow} value={formatSignedMoney(cashFlow)} tone={toneOf(cashFlow)} />
+        <HudStat label={texts.cashFlow} value={formatSignedMoney(cashFlow)} tone={toneOf(cashFlow)} />
         <HudStat
-          label={t().HUD_TEXTS.inflation}
-          value={`${formatPercent(economy.inflationRate)}${t().HUD_TEXTS.perYear}`}
+          label={texts.inflation}
+          value={`${formatPercent(economy.inflationRate)}${texts.perYear}`}
           tone="down"
-          hint={t().HUD_TEXTS.inflationHint}
+          hint={texts.inflationHint}
         />
-        <GoalMeter />
-      </div>
-      <div className={styles.group}>
+        <HudStat
+          label={texts.interestRate}
+          value={`${formatRate(market.interestRate)}${texts.perYear}`}
+          hint={texts.interestRateHint}
+        />
         <HudIndex />
         <MarketMoodBadge />
-        <HudMenu />
       </div>
     </header>
   );

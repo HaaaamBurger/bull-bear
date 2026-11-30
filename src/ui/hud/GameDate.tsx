@@ -13,11 +13,10 @@ export function GameDate() {
 
   return (
     <div className={styles.date}>
-      <span className={styles.label}>
-        {t().HUD_TEXTS.date}
+      <div className={styles.dateLine}>
+        <span className={styles.dateValue}>{formatTradingDate(game.month, game.day)}</span>
         {isPaused && <span className={styles.pausedMark}>{t().CLOCK_TEXTS.paused}</span>}
-      </span>
-      <span className={styles.value}>{formatTradingDate(game.month, game.day)}</span>
+      </div>
       <ProgressBar ratio={monthProgress(game)} label={t().CLOCK_TEXTS.daysToPayday} isThin />
       <span className={styles.caption}>
         {daysToPayday} {t().CLOCK_TEXTS.daysUnit} {t().CLOCK_TEXTS.daysToPayday}

@@ -17,12 +17,14 @@ export type TickPriceInput = {
   company: Company;
   sector: Sector;
   phase: MarketPhase;
+  interestRate?: number;
   newsImpact: number;
 };
 
-export function expectedTickChange({ company, sector, phase, newsImpact }: TickPriceInput): number {
-  const valuationPull =
-    MEAN_REVERSION_PER_MONTH * Math.log(fairValue(company, sector, phase) / company.price);
+export function expectedTickChange(input: TickPriceInput): number {
+  const { company, sector, phase, interestRate, newsImpact } = input;
+  const fair = fairValue(company, sector, phase, interestRate);
+  const valuationPull = MEAN_REVERSION_PER_MONTH * Math.log(fair / company.price);
   const momentum = PHASE_MOMENTUM[phase] * sector.phaseSensitivity;
   return (valuationPull + momentum) / TICKS_PER_MONTH + newsImpact;
 }

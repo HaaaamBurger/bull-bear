@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DAYS_PER_MONTH, EARNINGS_DAY, EARNINGS_INTERVAL_MONTHS } from '../config';
+import { DAYS_PER_MONTH, EARNINGS_DAY, EARNINGS_INTERVAL_MONTHS, NEUTRAL_INTEREST_RATE } from '../config';
 import { buildCompany, buildSector } from '../testing/fixtures';
-import { analyzeCompany, daysToEarnings, fairValue, valuationOf } from './valuation';
+import { analyzeCompany, daysToEarnings, fairValue, interestRateFactor, valuationOf } from './valuation';
 
 describe('valuation', () => {
   it('lowers fair value in a crash and raises it for growth', () => {
@@ -35,5 +35,23 @@ describe('valuation', () => {
     expect(expensive.dividendYield).toBeCloseTo(0.06);
     expect(cheap.dividendYield).toBeCloseTo(0.12);
     expect(cheap.valuation).toBe('CHEAP');
+  });
+});
+
+describe('interest rate effect', () => {
+  const sector = buildSector({ fairPE: 10 });
+
+  it('lowers fair value when rates are above neutral', () => {
+    const company = buildCompany({ eps: 10, epsGrowth: 0 });
+    expect(fairValue(company, sector, 'STABLE', NEUTRAL_INTEREST_RATE)).toBeCloseTo(100);
+    expect(fairValue(company, sector, 'STABLE', NEUTRAL_INTEREST_RATE + 0.03)).toBeLessThan(100);
+    expect(fairValue(company, sector, 'STABLE', NEUTRAL_INTEREST_RATE - 0.02)).toBeGreaterThan(100);
+  });
+
+  it('hits indebted companies harder', () => {
+    const highRate = NEUTRAL_INTEREST_RATE + 0.03;
+    const lowDebt = interestRateFactor(buildCompany({ debtLevel: 'LOW' }), highRate);
+    const highDebt = interestRateFactor(buildCompany({ debtLevel: 'HIGH' }), highRate);
+    expect(highDebt).toBeLessThan(lowDebt);
   });
 });

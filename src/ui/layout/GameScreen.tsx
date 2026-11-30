@@ -1,6 +1,7 @@
 import { CardHandPanel } from '../cards/CardHandPanel';
 import { CompanyList } from '../company-list/CompanyList';
 import { CompanyPanel } from '../company-panel/CompanyPanel';
+import { GoalBanner } from '../goal-banner/GoalBanner';
 import { Hud } from '../hud/Hud';
 import { NewsFeed } from '../news-feed/NewsFeed';
 import { PortfolioPanel } from '../portfolio/PortfolioPanel';
@@ -25,6 +26,7 @@ export function GameScreen() {
       <div className={styles.hud}>
         <TickerTape />
         <Hud />
+        <GoalBanner />
         <TipBar />
       </div>
       <CompanyList className={styles.companies} />

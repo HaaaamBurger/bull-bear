@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { EARNINGS_TEMPLATE_ID, type Company, type NewsEvent, type NewsTarget } from '@/game';
+import type { Company, NewsEvent, NewsTarget } from '@/game';
 import { t } from '@/shared/i18n';
 import { useActiveGame } from '@/store/hooks';
+import { isEarningsNews } from '../shared/earningsTones';
 import { isFreshNews, useNowTick } from '../shared/useNewsTargets';
 import { NEWS_FEED_LIMIT } from './newsFeed.constants';
 import { newsHeadline, sectorName } from '../shared/catalogTexts';
@@ -44,7 +45,7 @@ export function useNewsFeed(): NewsFeedEntry[] {
           targetLabel: targetLabelOf(item.target, market.companies),
           headline: newsHeadline(item, market.companies),
           isFresh: isFreshNews(item, nowTick),
-          isEarnings: item.templateId === EARNINGS_TEMPLATE_ID,
+          isEarnings: isEarningsNews(item),
           companyIdToOpen: companyToOpen(item.target, market.companies),
         })),
     [news.history, market.companies, nowTick, month],

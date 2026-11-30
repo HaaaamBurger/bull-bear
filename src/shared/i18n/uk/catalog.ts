@@ -70,6 +70,7 @@ export const NEWS_HEADLINES: Record<string, string> = {
   'market-rate-cut': 'Центробанк знизив облікову ставку',
   'market-rate-hike': 'Центробанк підвищив облікову ставку',
   'market-inflation-high': 'Інфляція вийшла за прогнози',
+  'market-inflation-cooling': 'Інфляція сповільнилась нижче прогнозів',
   'market-gdp-growth': 'ВВП зростає швидше за очікування',
   'market-trade-war': 'Торговельна війна між великими економіками загострюється',
   'market-foreign-investors': 'Іноземні інвестори повертаються на ринок',

@@ -58,3 +58,22 @@
 .empty {
   color: var(--color-muted);
 }
+
+.item.earningsBeat,
+.item.earningsMiss,
+.item.earningsInline {
+  border-left: 4px solid var(--earnings-color);
+  background: color-mix(in srgb, var(--earnings-color) 14%, var(--color-panel-raised));
+}
+
+.earningsBeat {
+  --earnings-color: var(--color-up);
+}
+
+.earningsMiss {
+  --earnings-color: var(--color-down);
+}
+
+.earningsInline {
+  --earnings-color: var(--color-muted);
+}

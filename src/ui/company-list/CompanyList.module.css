@@ -91,3 +91,48 @@
   border: 2px dashed var(--color-border);
   margin-bottom: 10px;
 }
+
+.row.earningsBeat,
+.row.earningsMiss,
+.row.earningsInline {
+  border-left: 4px solid var(--earnings-color);
+  background: color-mix(in srgb, var(--earnings-color) 14%, transparent);
+  animation: earnings-glow 900ms ease-out 3;
+}
+
+.earningsBeat {
+  --earnings-color: var(--color-up);
+}
+
+.earningsMiss {
+  --earnings-color: var(--color-down);
+}
+
+.earningsInline {
+  --earnings-color: var(--color-muted);
+}
+
+.earningsMark {
+  color: var(--color-shadow);
+  background: var(--earnings-color);
+  padding: 2px 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@keyframes earnings-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--earnings-color);
+  }
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row.earningsBeat,
+  .row.earningsMiss,
+  .row.earningsInline {
+    animation: none;
+  }
+}

@@ -62,6 +62,7 @@ export type MarketState = {
   phase: MarketPhase;
   presetNextPhase: MarketPhase | null;
   sentiment: number;
+  interestRate: number;
 };
 
 export type NewsTarget =
@@ -194,6 +195,7 @@ export type MonthlySettlement = {
   salary: number;
   dividends: number;
   dividendTax: number;
+  cashInterest: number;
   assetIncome: number;
   livingExpenses: number;
   liabilityPayments: number;
