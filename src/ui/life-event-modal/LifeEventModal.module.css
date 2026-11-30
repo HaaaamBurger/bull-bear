@@ -1,0 +1,71 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  --card-color: var(--color-accent);
+  animation: flipIn 420ms steps(6);
+  transform-origin: center top;
+}
+
+.EXPENSE {
+  --card-color: var(--color-down);
+}
+
+.OPPORTUNITY {
+  --card-color: var(--color-up);
+}
+
+.INCOME_CHANGE {
+  --card-color: var(--color-accent);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(255, 255, 255, 0.03) 8px 16px),
+    var(--color-panel-raised);
+  border: var(--pixel) solid var(--card-color);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  color: var(--color-shadow);
+  background: var(--card-color);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+}
+
+@keyframes flipIn {
+  from {
+    transform: perspective(600px) rotateX(-80deg);
+    opacity: 0;
+  }
+}
+
+.description {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.cash {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choices button {
+  text-align: left;
+  line-height: 1.6;
+}

@@ -1,0 +1,115 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ticker {
+  font-size: 20px;
+}
+
+.name {
+  font-family: var(--font-data);
+  font-size: 15px;
+  color: var(--color-muted);
+  margin-left: 6px;
+}
+
+.description {
+  color: var(--color-muted);
+  margin: 8px 0 0;
+}
+
+.valueBlock {
+  text-align: right;
+}
+
+.value {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.unit {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-left: 4px;
+}
+
+.change {
+  font-weight: 600;
+}
+
+.compositionTitle {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.composition {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.composition th {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--color-muted);
+  text-align: left;
+  padding: 0 8px 6px;
+}
+
+.composition td {
+  padding: 5px 8px;
+  border-top: 1px solid var(--color-panel-raised);
+}
+
+.composition tbody tr {
+  cursor: pointer;
+}
+
+.composition tbody tr:hover {
+  background: var(--color-panel-raised);
+}
+
+.weightCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weightBar {
+  height: 8px;
+  background: var(--color-info);
+}
+
+.numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tickerCell {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+}
+
+.fund {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 2px dashed var(--color-info);
+}
+
+.fundTitle {
+  font-size: 15px;
+  color: var(--color-info);
+}

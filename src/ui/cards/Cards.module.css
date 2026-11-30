@@ -1,0 +1,118 @@
+.hand {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.card {
+  --card-color: var(--color-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(255, 255, 255, 0.025) 8px 16px),
+    var(--color-panel-raised);
+  border: var(--pixel) solid var(--card-color);
+  box-shadow: 3px 3px 0 var(--color-shadow);
+  animation: dealIn 320ms steps(5);
+  transition: transform 120ms steps(2);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.ANALYST {
+  --card-color: var(--color-info);
+}
+
+.INSIDER {
+  --card-color: var(--color-down);
+}
+
+.HEDGE {
+  --card-color: var(--color-up);
+}
+
+.LEVERAGE {
+  --card-color: var(--color-accent);
+}
+
+.FORECAST {
+  --card-color: #b48cff;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-shadow);
+  background: var(--card-color);
+}
+
+.name {
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--card-color);
+}
+
+.description {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-muted);
+  flex: 1;
+}
+
+.counter {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.effects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--color-border);
+  font-size: 13px;
+}
+
+.effectsTitle {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-accent);
+}
+
+.effect {
+  color: var(--color-text);
+}
+
+@keyframes dealIn {
+  from {
+    transform: translateY(-14px) rotate(-4deg);
+    opacity: 0;
+  }
+}

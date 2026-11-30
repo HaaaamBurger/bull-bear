@@ -1,0 +1,57 @@
+.screen {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr) minmax(240px, 320px);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'hud hud hud'
+    'companies company cards'
+    'companies company news'
+    'companies portfolio news';
+  gap: var(--gap);
+  padding: var(--gap);
+  height: 100vh;
+}
+
+.hud {
+  grid-area: hud;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.companies {
+  grid-area: companies;
+}
+
+.company {
+  grid-area: company;
+}
+
+.news {
+  grid-area: news;
+}
+
+.cards {
+  grid-area: cards;
+  max-height: 46vh;
+}
+
+.portfolio {
+  grid-area: portfolio;
+  max-height: 240px;
+}
+
+@media (max-width: 960px) {
+  .screen {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'hud' 'company' 'cards' 'portfolio' 'companies' 'news';
+  }
+
+  .companies,
+  .news {
+    max-height: 420px;
+  }
+}

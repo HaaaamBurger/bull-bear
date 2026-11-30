@@ -1,0 +1,2 @@
+export const IDLE_CASH_THRESHOLD = 3000;
+export const EARNINGS_WARNING_DAYS = 3;

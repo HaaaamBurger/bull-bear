@@ -1,0 +1,148 @@
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+  background: var(--color-panel);
+  border: var(--pixel) solid var(--color-border);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  padding: 10px 14px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--color-accent);
+}
+
+.stat,
+.date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 110px;
+}
+
+.date {
+  min-width: 150px;
+}
+
+.label {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-muted);
+  display: flex;
+  gap: 8px;
+}
+
+.pausedMark {
+  color: var(--color-accent);
+  animation: blink 1s steps(2) infinite;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.caption {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pulse {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.goal {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.market {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  gap: 6px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 204, 51, 0.35);
+  }
+}
+
+.indexButton {
+  background: none;
+  border: 2px solid transparent;
+  color: inherit;
+  text-align: left;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.indexButton:hover {
+  border-color: var(--color-border);
+}
+
+.indexButton small {
+  font-size: 12px;
+}
+
+.indexValue {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.indexPoints {
+  min-width: 9ch;
+}
+
+.indexChange {
+  min-width: 7ch;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.finances {
+  flex: 1;
+  min-width: 420px;
+  padding: 0 18px;
+  border-left: 2px dashed var(--color-border);
+  border-right: 2px dashed var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .finances {
+    min-width: 0;
+    padding: 0;
+    border: none;
+  }
+}

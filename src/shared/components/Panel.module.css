@@ -1,0 +1,44 @@
+.panel {
+  background: var(--color-panel);
+  border: var(--pixel) solid var(--color-border);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: var(--pixel) solid var(--color-border);
+  background: linear-gradient(180deg, var(--color-panel-raised), var(--color-panel));
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--color-accent);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  color: var(--color-shadow);
+  background: var(--color-accent);
+}
+
+.body {
+  padding: 12px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}

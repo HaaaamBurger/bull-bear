@@ -1,0 +1,147 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ticker {
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.name {
+  font-family: var(--font-data);
+  font-size: 15px;
+  color: var(--color-muted);
+  margin-left: 6px;
+}
+
+.description {
+  color: var(--color-muted);
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.priceBlock {
+  text-align: right;
+}
+
+.price {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.change {
+  font-weight: 600;
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chart {
+  height: 280px;
+  border: 2px solid var(--color-border);
+}
+
+.positionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.position {
+  color: var(--color-muted);
+  margin-left: 8px;
+}
+
+.position strong {
+  color: var(--color-text);
+}
+
+.empty {
+  color: var(--color-muted);
+  text-align: center;
+  padding: 48px 0;
+}
+
+.arrow {
+  font-size: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.flashUp {
+  animation: flashUp 600ms ease-out;
+}
+
+.flashUp .arrow {
+  color: var(--color-up);
+}
+
+.flashDown {
+  animation: flashDown 600ms ease-out;
+}
+
+.flashDown .arrow {
+  color: var(--color-down);
+}
+
+@keyframes flashUp {
+  from {
+    color: var(--color-up);
+    text-shadow: 0 0 10px rgba(61, 220, 132, 0.6);
+  }
+}
+
+@keyframes flashDown {
+  from {
+    color: var(--color-down);
+    text-shadow: 0 0 10px rgba(255, 92, 108, 0.6);
+  }
+}
+
+.intel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px dashed var(--color-border);
+}
+
+.boardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.boardHint {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.boardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

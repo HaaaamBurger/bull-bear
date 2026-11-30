@@ -1,0 +1,50 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--color-muted);
+  text-align: right;
+  padding: 0 8px 8px;
+}
+
+.table td {
+  text-align: right;
+  padding: 5px 8px;
+  border-top: 1px solid var(--color-panel-raised);
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover,
+.selected {
+  background: var(--color-panel-raised);
+}
+
+.table tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-border);
+}
+
+.ticker {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+}
+
+.empty {
+  color: var(--color-muted);
+  margin: 0;
+}

@@ -1,0 +1,93 @@
+.group + .group {
+  margin-top: 14px;
+}
+
+.sectorName {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 8px;
+  background: transparent;
+  color: var(--color-text);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--color-panel-raised);
+}
+
+.selected {
+  border-color: var(--color-accent);
+  background: var(--color-panel-raised);
+}
+
+.highlighted {
+  border-color: var(--color-info);
+  box-shadow: 0 0 0 2px var(--color-info);
+}
+
+.ticker {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.newsMark {
+  color: var(--color-shadow);
+  background: var(--color-info);
+  padding: 2px 4px;
+  font-size: 12px;
+  animation: blink 1s steps(2) 3;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.price {
+  font-weight: 600;
+  text-align: right;
+  min-width: 72px;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.change {
+  font-size: 12px;
+  text-align: right;
+}
+
+.indexRow {
+  border: 2px dashed var(--color-border);
+  margin-bottom: 10px;
+}

@@ -1,0 +1,66 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.inputRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  font: inherit;
+  font-size: 18px;
+  padding: 8px 10px;
+  background: var(--color-shadow);
+  color: var(--color-text);
+  border: var(--pixel) solid var(--color-border);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.error {
+  color: var(--color-down);
+  margin: 0;
+}
+
+.impact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--color-panel-raised);
+  border: 2px dashed var(--color-accent);
+}
+
+.impactTitle {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-accent);
+}
+
+.impactLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}

@@ -1,0 +1,31 @@
+.card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--color-panel);
+  border: var(--pixel) solid var(--color-border);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--color-accent);
+}
+
+.details {
+  font-size: 13px;
+  color: var(--color-muted);
+}

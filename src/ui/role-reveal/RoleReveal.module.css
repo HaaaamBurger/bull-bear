@@ -1,0 +1,111 @@
+.reveal {
+  width: min(380px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.caption {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  text-align: left;
+  background: var(--color-panel);
+  border: var(--pixel) solid var(--color-accent);
+  box-shadow: 6px 6px 0 var(--color-shadow);
+}
+
+.shuffling {
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--color-border);
+}
+
+.slotName {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-muted);
+  animation: slot 90ms steps(2);
+}
+
+.revealed {
+  animation: pop 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.roleName {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  text-align: center;
+  color: var(--color-accent);
+  text-shadow: 3px 3px 0 var(--color-shadow);
+}
+
+.autoStart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.autoStartLabel {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.autoStartTrack {
+  height: 8px;
+  background: var(--color-panel-raised);
+  border: var(--pixel) solid var(--color-border);
+}
+
+.autoStartFill {
+  height: 100%;
+  width: 0;
+  background: var(--color-accent);
+  animation-name: fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+@keyframes slot {
+  from {
+    transform: translateY(-40%);
+    opacity: 0.3;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slotName,
+  .revealed {
+    animation: none;
+  }
+}

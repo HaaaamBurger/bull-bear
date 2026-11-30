@@ -1,0 +1,1 @@
+export const BANKRUPTCY_NEGATIVE_CASH_MONTHS = 3;

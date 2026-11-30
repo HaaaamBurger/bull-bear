@@ -1,0 +1,144 @@
+.section {
+  width: min(640px, 100%);
+  text-align: left;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 10px;
+  text-align: center;
+  background: var(--color-panel-raised);
+  border: var(--pixel) solid var(--color-border);
+}
+
+.unlocked {
+  border-color: var(--color-accent);
+}
+
+.locked {
+  opacity: 0.55;
+}
+
+.fresh {
+  animation: badge-pop 520ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.fresh:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.fresh:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.fresh:nth-child(n + 4) {
+  animation-delay: 360ms;
+}
+
+.name {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--color-accent);
+}
+
+.locked .name {
+  color: var(--color-muted);
+}
+
+.description {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+.medal {
+  width: 56px;
+  height: 77px;
+  --medal-light: #6b7090;
+  --medal-dark: #2a2d40;
+  --medal-ink: #c4c8dc;
+}
+
+.bronze {
+  --medal-light: #e0915a;
+  --medal-dark: #8a4a22;
+  --medal-ink: #fff1e4;
+}
+
+.silver {
+  --medal-light: #dfe4f2;
+  --medal-dark: #7d8499;
+  --medal-ink: #1f2230;
+}
+
+.gold {
+  --medal-light: #ffd95a;
+  --medal-dark: #b07d0c;
+  --medal-ink: #3a2700;
+}
+
+.lockedMedal {
+  --medal-light: #3a3f5c;
+  --medal-dark: #22253a;
+  --medal-ink: #7a809c;
+}
+
+.medalBody {
+  fill: var(--medal-dark);
+  stroke: var(--color-shadow);
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.medalInner {
+  fill: var(--medal-light);
+}
+
+.chevron {
+  fill: none;
+  stroke: var(--medal-light);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.glyph {
+  fill: var(--medal-ink);
+  font-family: var(--font-pixel), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.unlocked .medal {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--medal-light) 45%, transparent));
+}
+
+@keyframes badge-pop {
+  from {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh {
+    animation: none;
+  }
+}

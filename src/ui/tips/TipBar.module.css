@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  background: linear-gradient(90deg, rgba(255, 204, 51, 0.14), transparent 70%);
+  border: 2px solid rgba(255, 204, 51, 0.5);
+  animation: slideDown 260ms steps(4);
+}
+
+.label {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-shadow);
+  background: var(--color-accent);
+  padding: 4px 6px;
+}
+
+.text {
+  flex: 1;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}

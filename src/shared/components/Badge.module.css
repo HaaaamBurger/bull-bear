@@ -1,0 +1,29 @@
+.badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border: 2px solid currentColor;
+  white-space: nowrap;
+}
+
+.up {
+  color: var(--color-up);
+}
+
+.down {
+  color: var(--color-down);
+}
+
+.flat {
+  color: var(--color-muted);
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.info {
+  color: var(--color-info);
+}

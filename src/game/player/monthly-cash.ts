@@ -1,0 +1,55 @@
+import { roundMoney, sumBy } from '../math';
+import type { Company, Liability, MonthlySettlement, PlayerState } from '../types';
+import { dividendTax } from '../economy/taxes';
+import { assetIncome, dividendIncome } from './finance';
+
+export type SettlementResult = {
+  player: PlayerState;
+  settlement: MonthlySettlement;
+};
+
+export function settleMonth(player: PlayerState, companies: Company[], month: number): SettlementResult {
+  const settlement = buildSettlement(player, companies, month);
+  const updated = {
+    ...player,
+    cash: roundMoney(player.cash + settlement.cashFlow),
+    liabilities: player.liabilities.map(reduceBalanceByPayment).filter(isOutstanding),
+  };
+  return { player: updated, settlement };
+}
+
+export function payLiabilities(player: PlayerState): PlayerState {
+  const paid = sumBy(player.liabilities, paymentOf);
+  const liabilities = player.liabilities.map(reduceBalanceByPayment).filter(isOutstanding);
+  return { ...player, cash: roundMoney(player.cash - paid), liabilities };
+}
+
+function buildSettlement(player: PlayerState, companies: Company[], month: number): MonthlySettlement {
+  const dividends = dividendIncome(player, companies);
+  const tax = dividendTax(dividends);
+  const otherIncome = assetIncome(player);
+  const livingExpenses = sumBy(player.expenses, (expense) => expense.amount);
+  const liabilityPayments = sumBy(player.liabilities, paymentOf);
+  return {
+    month,
+    salary: player.salary,
+    dividends,
+    dividendTax: tax,
+    assetIncome: otherIncome,
+    livingExpenses,
+    liabilityPayments,
+    cashFlow: roundMoney(player.salary + dividends - tax + otherIncome - livingExpenses - liabilityPayments),
+  };
+}
+
+function paymentOf(liability: Liability): number {
+  return Math.min(liability.monthlyPayment, liability.balance);
+}
+
+function reduceBalanceByPayment(liability: Liability): Liability {
+  return { ...liability, balance: roundMoney(liability.balance - paymentOf(liability)) };
+}
+
+function isOutstanding(liability: Liability): boolean {
+  return liability.balance > 0;
+}
