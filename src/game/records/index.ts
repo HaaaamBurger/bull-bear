@@ -6,4 +6,5 @@ export {
   dailyChallengeSeed,
 } from './daily-challenge';
 export { computeRunStats, maxDrawdown, type RunStats } from './run-stats';
-export { computeScore } from './score';
+export { runInsights, type RunInsightId } from './run-insights';
+export { computeScore, type ScoreBreakdown } from './score';

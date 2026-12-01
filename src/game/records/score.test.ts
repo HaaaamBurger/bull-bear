@@ -4,11 +4,10 @@ import {
   SCORE_RESILIENCE_POINTS,
   SCORE_SLOWEST_WIN_MONTHS,
   SCORE_SPEED_POINTS,
-  TARGET_NET_WORTH,
 } from '../config';
 import { computeScore } from './score';
 
-const PERFECT_RUN = { netWorth: TARGET_NET_WORTH, maxDrawdown: 0, monthsPlayed: 0, isWon: true };
+const PERFECT_RUN = { goalProgress: 1, drawdownRatio: 0, monthsPlayed: 0, isWon: true };
 
 describe('computeScore', () => {
   it('gives full points for an instant win without drawdown', () => {
@@ -24,13 +23,13 @@ describe('computeScore', () => {
     expect(score).toBe(SCORE_GOAL_POINTS + SCORE_RESILIENCE_POINTS);
   });
 
-  it('gives no goal points for negative net worth', () => {
-    const score = computeScore({ ...PERFECT_RUN, netWorth: -5000, isWon: false });
+  it('gives no goal points without passive income', () => {
+    const score = computeScore({ ...PERFECT_RUN, goalProgress: 0, isWon: false });
     expect(score).toBe(SCORE_RESILIENCE_POINTS);
   });
 
-  it('removes resilience points as drawdown reaches the target', () => {
-    const score = computeScore({ ...PERFECT_RUN, maxDrawdown: TARGET_NET_WORTH });
+  it('removes resilience points when the drawdown wipes out the peak', () => {
+    const score = computeScore({ ...PERFECT_RUN, drawdownRatio: 1 });
     expect(score).toBe(SCORE_GOAL_POINTS + SCORE_SPEED_POINTS);
   });
 });

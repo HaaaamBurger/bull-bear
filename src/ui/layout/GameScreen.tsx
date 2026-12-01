@@ -14,28 +14,34 @@ import { useGameSounds } from './useGameSounds';
 import { usePhaseAmbient } from './usePhaseAmbient';
 import { TickerTape } from '../ticker-tape/TickerTape';
 import { TipBar } from '../tips/TipBar';
+import { TutorialCoach } from '../onboarding/TutorialCoach';
+import { useTutorial } from '../onboarding/useTutorial';
+import { useTutorialWatcher } from '../onboarding/useTutorialWatcher';
 
 export function GameScreen() {
   useGameClock();
   useGameSounds();
   usePhaseAmbient();
   useGameHotkeys();
+  useTutorialWatcher();
+  const { gateClass, isPanelLocked } = useTutorial();
 
   return (
     <div className={styles.screen}>
       <div className={styles.hud}>
-        <TickerTape />
+        {!isPanelLocked('ticker') && <TickerTape />}
         <Hud />
-        <GoalBanner />
-        <TipBar />
+        <GoalBanner className={gateClass('goal')} />
+        {!isPanelLocked('tips') && <TipBar />}
       </div>
-      <CompanyList className={styles.companies} />
-      <CompanyPanel className={styles.company} />
-      <CardHandPanel className={styles.cards} />
-      <NewsFeed className={styles.news} />
-      <PortfolioPanel className={styles.portfolio} />
+      <CompanyList className={`${styles.companies} ${gateClass('companies')}`} />
+      <CompanyPanel className={`${styles.company} ${gateClass('company')}`} />
+      <CardHandPanel className={`${styles.cards} ${gateClass('cards')}`} />
+      <NewsFeed className={`${styles.news} ${gateClass('news')}`} />
+      <PortfolioPanel className={`${styles.portfolio} ${gateClass('portfolio')}`} />
       <GameModals />
       <ToastStack />
+      <TutorialCoach />
     </div>
   );
 }

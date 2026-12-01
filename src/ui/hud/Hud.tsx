@@ -2,6 +2,7 @@ import { AnimatedValue } from '@/shared/components';
 import { t } from '@/shared/i18n';
 import { formatMoney, formatPercent, formatRate, formatSignedMoney, toneOf } from '@/shared/format';
 import { useActiveGame, useFinancialSummary } from '@/store/hooks';
+import { LifestyleSwitch } from '../lifestyle/LifestyleSwitch';
 import { ClockControls } from './ClockControls';
 import { GameDate } from './GameDate';
 import styles from './Hud.module.css';
@@ -41,6 +42,7 @@ export function Hud() {
           value={`${formatRate(market.interestRate)}${texts.perYear}`}
           hint={texts.interestRateHint}
         />
+        <LifestyleSwitch />
         <HudIndex />
         <MarketMoodBadge />
       </div>

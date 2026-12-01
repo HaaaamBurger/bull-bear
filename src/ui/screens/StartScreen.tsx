@@ -1,4 +1,6 @@
 import { t } from '@/shared/i18n';
+import { DesktopIntro } from '../onboarding/intro/DesktopIntro';
+import { useOnboardingStore } from '../onboarding/onboarding.store';
 import { RoleReveal } from '../role-reveal/RoleReveal';
 import { LanguageSwitch } from '../shared/LanguageSwitch';
 import { StartMenu } from '../start-menu/StartMenu';
@@ -12,13 +14,16 @@ function launchCaption(launch: GameLaunch): string {
 
 export function StartScreen() {
   const { launch, launchRandomGame, launchDailyChallenge, cancelLaunch, startLaunchedGame } = useGameLaunch();
+  const isIntroSeen = useOnboardingStore((state) => state.isIntroSeen);
 
   return (
     <main className={styles.screen}>
       <div className={styles.topBar}>
         <LanguageSwitch />
       </div>
-      {launch ? (
+      {!isIntroSeen ? (
+        <DesktopIntro />
+      ) : launch ? (
         <RoleReveal
           professionId={launch.professionId}
           caption={launchCaption(launch)}

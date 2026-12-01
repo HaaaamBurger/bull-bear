@@ -1,0 +1,187 @@
+.screen {
+  position: relative;
+  width: min(880px, 100%);
+  min-height: min(560px, calc(100vh - 64px));
+  display: flex;
+  background: var(--color-bg);
+  border: var(--pixel) solid var(--color-border);
+  box-shadow: 6px 6px 0 var(--color-shadow);
+  text-align: left;
+  overflow: hidden;
+}
+
+.skip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+}
+
+.boot {
+  flex: 1;
+  padding: 24px;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: var(--color-up);
+}
+
+.bootLine {
+  margin: 0 0 8px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background: var(--color-up);
+  animation: cursorBlink 1s steps(2) infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.desktop {
+  flex: 1;
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(90, 176, 255, 0.06) 1px, transparent 1px) 0 0 / 100% 24px,
+    var(--color-panel);
+}
+
+.icons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.icon {
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  background: none;
+  border: 2px solid transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.icon:hover:not(:disabled),
+.icon:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.iconGlyph {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--color-panel-raised);
+  border: 2px solid var(--color-border);
+  font-size: 26px;
+}
+
+.iconBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--color-down);
+  color: var(--color-text);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  animation: badgeBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes badgeBounce {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.iconLabel {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+}
+
+.window {
+  flex: 1;
+  align-self: flex-start;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-panel-raised);
+  border: var(--pixel) solid var(--color-border);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  animation: windowOpen 200ms ease-out;
+}
+
+@keyframes windowOpen {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+.windowBar {
+  padding: 6px 10px;
+  background: var(--color-border);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+}
+
+.mail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+
+.mailMeta {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.mailParagraph {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .desktop {
+    flex-direction: column;
+  }
+
+  .icons {
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .iconBadge,
+  .window {
+    animation: none;
+  }
+}

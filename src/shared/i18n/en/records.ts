@@ -13,12 +13,12 @@ export const ACHIEVEMENT_TEXTS: Dictionary['ACHIEVEMENT_TEXTS'] = {
   title: 'Achievements',
   newlyUnlocked: 'New achievements',
   items: {
-    FIRST_WIN: { name: 'First hundred', description: 'Reach the goal at least once.' },
+    FIRST_WIN: { name: 'Financial freedom', description: 'Escape the rat race at least once.' },
     FAST_WIN: { name: 'Fast start', description: 'Win in 2 years or less.' },
     DEBT_FREE: { name: 'Debt free', description: 'Win with no debt at all.' },
-    PASSIVE_COVERS_EXPENSES: {
-      name: 'Financial freedom',
-      description: 'Passive income covers all expenses.',
+    DEAL_MAKER: {
+      name: 'Landlord',
+      description: 'Own three businesses or properties at the same time.',
     },
     BOARD_MEMBER: { name: 'On the board', description: 'Make a proposal to a board of directors.' },
     DIVERSIFIED: { name: 'Spread the eggs', description: 'Hold 5 different positions.' },

@@ -3,15 +3,21 @@ import { t } from '@/shared/i18n';
 import { GAME_SPEEDS } from '@/shared/constants/clock';
 import { useGameStore } from '@/store/game.store';
 import styles from './Hud.module.css';
+import { useTutorial } from '../onboarding/useTutorial';
 
 export function ClockControls() {
   const isPaused = useGameStore((state) => state.isPaused);
   const speed = useGameStore((state) => state.speed);
   const togglePause = useGameStore((state) => state.togglePause);
   const setSpeed = useGameStore((state) => state.setSpeed);
+  const { gateClass } = useTutorial();
 
   return (
-    <div className={styles.controls} role="group" aria-label={t().CLOCK_TEXTS.speedLabel}>
+    <div
+      className={`${styles.controls} ${gateClass('time')}`}
+      role="group"
+      aria-label={t().CLOCK_TEXTS.speedLabel}
+    >
       <Button
         size="small"
         className={isPaused ? styles.pulse : ''}

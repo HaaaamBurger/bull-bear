@@ -145,3 +145,50 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+
+.drivers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px dashed var(--color-border);
+}
+
+.driversTitle {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.driverList {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.driver {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.driverLabel {
+  min-width: 0;
+}
+
+.driverEffect {
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.driverQuiet {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}

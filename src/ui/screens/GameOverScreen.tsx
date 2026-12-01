@@ -8,6 +8,11 @@ import { NewAchievements, useRecordFinishedRun } from '../achievements';
 import { Confetti } from './Confetti';
 import { DailyResultLine } from './DailyResultLine';
 import { GameOverStatsPanel } from './GameOverStatsPanel';
+import { IncomeStructureCard } from './results/IncomeStructureCard';
+import { NetWorthJourneyCard } from './results/NetWorthJourneyCard';
+import resultStyles from './results/Results.module.css';
+import { RunInsightsCard } from './results/RunInsightsCard';
+import { ScoreBreakdownCard } from './results/ScoreBreakdownCard';
 import styles from './Screens.module.css';
 import { useGameOverStats } from './useGameOverStats';
 
@@ -28,7 +33,13 @@ export function GameOverScreen() {
         {isWon ? t().GAME_OVER_TEXTS.wonSubtitle : t().GAME_OVER_TEXTS.lostSubtitle}
       </p>
       <DailyResultLine />
-      <GameOverStatsPanel stats={stats} />
+      <div className={resultStyles.grid}>
+        <RunInsightsCard insights={stats.insights} />
+        <IncomeStructureCard summary={stats.summary} />
+        <ScoreBreakdownCard breakdown={stats.run.scoreBreakdown} />
+        <NetWorthJourneyCard history={stats.netWorthHistory} />
+        <GameOverStatsPanel stats={stats} />
+      </div>
       <NewAchievements ids={newAchievements} />
       <Button onClick={restartGame}>{t().GAME_OVER_TEXTS.newGame}</Button>
     </main>

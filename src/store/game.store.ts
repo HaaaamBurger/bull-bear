@@ -4,6 +4,7 @@ import { DEFAULT_CATALOG } from '@/data';
 import {
   advanceTick,
   buyShares,
+  changeLifestyle,
   createDailyChallengeGame,
   createNewGame,
   playCard,
@@ -16,6 +17,7 @@ import {
   type GameError,
   type GameResult,
   type GameState,
+  type Lifestyle,
 } from '@/game';
 import { DEFAULT_GAME_SPEED, type GameSpeed } from '@/shared/constants/clock';
 import { INDEX_SELECTION_ID } from '@/shared/constants/selection';
@@ -55,6 +57,7 @@ type GameStoreActions = {
   setStatementOpen: (isOpen: boolean) => void;
   playActionCard: (cardId: string) => boolean;
   proposeToBoard: (companyId: string, proposal: BoardProposal) => void;
+  setLifestyle: (lifestyle: Lifestyle) => void;
 };
 
 export type GameStore = GameStoreState & GameStoreActions;
@@ -127,6 +130,10 @@ export const useGameStore = create<GameStore>()(
       proposeToBoard: (companyId, proposal) => {
         const { game } = get();
         if (game) applyResult(proposeToBoard(game, { companyId, proposal }));
+      },
+      setLifestyle: (lifestyle) => {
+        const { game } = get();
+        if (game) applyResult(changeLifestyle(game, lifestyle));
       },
       setStatementOpen: (isOpen) => set({ isStatementOpen: isOpen, lastError: null }),
       playActionCard: (cardId) => {

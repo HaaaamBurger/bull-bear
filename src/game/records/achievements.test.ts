@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAST_WIN_MONTHS, MASTER_SCORE } from '../config';
+import { DEAL_MAKER_ASSETS, FAST_WIN_MONTHS, MASTER_SCORE } from '../config';
 import { buildGame, withPlayer } from '../testing/fixtures';
 import type { GameState } from '../types';
 import { earnedAchievements } from './achievements';
@@ -34,5 +34,16 @@ describe('earnedAchievements', () => {
       boardDecisions: [{ companyId: 'acme', month: 1, proposal: 'BUYBACK', isApproved: true }],
     });
     expect(earned(game, { score: 0 })).toContain('BOARD_MEMBER');
+  });
+
+  it('earns deal maker for owning enough businesses', () => {
+    const asset = { id: 'flat', nameKey: 'flat', cost: 1000, monthlyIncome: 50 };
+    const owner = withPlayer(buildGame(), {
+      otherAssets: Array.from({ length: DEAL_MAKER_ASSETS }, (_, index) => ({
+        ...asset,
+        id: `flat-${index}`,
+      })),
+    });
+    expect(earned(owner, { score: 0 })).toContain('DEAL_MAKER');
   });
 });

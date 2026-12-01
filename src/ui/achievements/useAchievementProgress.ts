@@ -8,6 +8,7 @@ export type AchievementProgress = {
 };
 
 export function useAchievementProgress(): AchievementProgress {
-  const unlocked = useRecordsStore((state) => state.unlockedAchievements);
+  const stored = useRecordsStore((state) => state.unlockedAchievements);
+  const unlocked = stored.filter((id) => ACHIEVEMENT_IDS.includes(id));
   return { unlocked, unlockedCount: unlocked.length, totalCount: ACHIEVEMENT_IDS.length };
 }

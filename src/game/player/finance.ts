@@ -1,7 +1,7 @@
-import { TARGET_NET_WORTH } from '../config';
 import { dividendTax } from '../economy/taxes';
 import { findInstrument, monthlyDividendPerShare } from '../market/instruments';
 import { roundMoney, sumBy } from '../math';
+import { livingExpenses } from './lifestyle';
 import type { Company, Holding, PlayerState } from '../types';
 
 export type FinancialSummary = {
@@ -52,7 +52,7 @@ export function liabilityPayments(player: PlayerState): number {
 }
 
 export function totalExpenses(player: PlayerState): number {
-  return sumBy(player.expenses, (expense) => expense.amount) + liabilityPayments(player);
+  return livingExpenses(player) + liabilityPayments(player);
 }
 
 export function portfolioValue(player: PlayerState, companies: Company[]): number {
@@ -65,8 +65,12 @@ export function netWorth(player: PlayerState, companies: Company[]): number {
   return roundMoney(player.cash + portfolioValue(player, companies) + otherAssetsValue - totalLiabilities);
 }
 
-export function goalProgress(worth: number): number {
-  return worth / TARGET_NET_WORTH;
+export function goalProgress(passive: number, expenses: number): number {
+  return expenses > 0 ? passive / expenses : 1;
+}
+
+export function hasLeftRatRace(player: PlayerState, companies: Company[]): boolean {
+  return passiveIncome(player, companies) >= totalExpenses(player);
 }
 
 export function computeFinancialSummary(player: PlayerState, companies: Company[]): FinancialSummary {
@@ -84,7 +88,7 @@ export function computeFinancialSummary(player: PlayerState, companies: Company[
     assetIncome: assetIncome(player),
     passiveIncome: passive,
     totalIncome: roundMoney(player.salary + passive),
-    livingExpenses: sumBy(player.expenses, (expense) => expense.amount),
+    livingExpenses: livingExpenses(player),
     liabilityPayments: liabilityPayments(player),
     totalExpenses: expenses,
     cashFlow: roundMoney(player.salary + passive - expenses),
@@ -92,6 +96,6 @@ export function computeFinancialSummary(player: PlayerState, companies: Company[
     otherAssetsValue,
     totalLiabilities,
     netWorth: worth,
-    goalProgress: goalProgress(worth),
+    goalProgress: goalProgress(passive, expenses),
   };
 }

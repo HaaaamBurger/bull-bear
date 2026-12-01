@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createRng } from '@/game';
 import { useGameStore } from '@/store/game.store';
 import { useCatalog } from '@/store/hooks';
+import { useOnboardingStore } from '../onboarding/onboarding.store';
 
 export type GameLaunch = { professionId: string; dailyKey: string | null };
 
@@ -21,6 +22,7 @@ export function useGameLaunch(): GameLaunchControls {
 
   const startLaunchedGame = () => {
     if (!launch) return;
+    useOnboardingStore.getState().startTutorialIfNew();
     if (launch.dailyKey) startDailyChallenge(launch.dailyKey);
     else startGame(launch.professionId);
   };

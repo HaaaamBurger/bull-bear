@@ -6,6 +6,8 @@ export type MarketPhase = 'BOOM' | 'STABLE' | 'RECESSION' | 'CRASH';
 export type MarketMood = 'BEARISH' | 'NEUTRAL' | 'BULLISH';
 export type GameStatus = 'PLAYING' | 'WON' | 'LOST';
 
+export type Lifestyle = 'FRUGAL' | 'BALANCED' | 'LAVISH';
+
 export type DebtLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 export type Valuation = 'CHEAP' | 'FAIR' | 'EXPENSIVE';
 
@@ -165,6 +167,7 @@ export type PlayerState = {
   otherAssets: OtherAsset[];
   closedTrades: ClosedTrade[];
   monthsWithNegativeCash: number;
+  lifestyle: Lifestyle;
   cards: PlayerCards;
   boardDecisions: BoardDecision[];
 };
@@ -245,4 +248,5 @@ export type GameCatalog = {
   professions: Profession[];
   newsTemplates: NewsTemplate[];
   lifeEvents: LifeEvent[];
+  deals: LifeEvent[];
 };

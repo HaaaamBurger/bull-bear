@@ -40,6 +40,16 @@ export const LEDGER_NAMES: Dictionary['LEDGER_NAMES'] = {
   'rental-mortgage': 'Apartment mortgage',
   'coffee-shop': 'Coffee shop stake',
   garages: 'Garage units',
+  'vending-machines': 'Coffee vending machines',
+  'online-store': 'Online store',
+  'studio-flat': 'Rental studio',
+  'studio-mortgage': 'Studio mortgage',
+  'parking-spots': 'Parking spots',
+  'storage-units': 'Storage units',
+  laundromat: 'Self-service laundromat',
+  'laundromat-loan': 'Laundromat loan',
+  duplex: 'Rental duplex',
+  'duplex-mortgage': 'Duplex mortgage',
   'margin-loan': 'Margin loan',
   'family-support': 'Support for parents',
   child: 'Child expenses',
@@ -164,6 +174,43 @@ export const LIFE_EVENT_TEXTS: Dictionary['LIFE_EVENT_TEXTS'] = {
     title: 'Garage units',
     description: 'Three garages near a new building are for sale. You can rent them out right away.',
     choices: { buy: 'Buy (−$12,000, +$330/mo)', decline: 'Pass' },
+  },
+  'vending-machines': {
+    title: 'Coffee vending machines',
+    description: 'Two machines in an office building, sold together with the spot lease.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo)', decline: 'Pass' },
+  },
+  'online-store': {
+    title: 'Online store',
+    description: 'A small phone-case shop: suppliers and ads are already set up.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo)', decline: 'Pass' },
+  },
+  'studio-flat': {
+    title: 'Rental studio',
+    description:
+      'A studio near the university: small down payment, the rest on a mortgage. Students are queuing.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo net)', decline: 'Pass' },
+  },
+  'parking-spots': {
+    title: 'Parking spots',
+    description: 'Three spots in an underground garage downtown. Demand is steady.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo)', decline: 'Pass' },
+  },
+  'storage-units': {
+    title: 'Storage units',
+    description: 'A row of self-storage units. Tenants pay monthly and rarely leave.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo)', decline: 'Pass' },
+  },
+  laundromat: {
+    title: 'Self-service laundromat',
+    description: 'The owner is moving abroad and selling. The bank lends the rest.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo net)', decline: 'Pass' },
+  },
+  duplex: {
+    title: 'Rental duplex',
+    description:
+      'A two-family house with both halves rented out. Large down payment, the rest on a mortgage.',
+    choices: { buy: 'Buy (−{cash}, +{income}/mo net)', decline: 'Pass' },
   },
   promotion: {
     title: 'Promotion',

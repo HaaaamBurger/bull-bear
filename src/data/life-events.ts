@@ -103,69 +103,6 @@ export const LIFE_EVENTS: LifeEvent[] = [
     ],
   },
   {
-    id: 'rental-apartment',
-    type: 'OPPORTUNITY',
-    weight: 2,
-    choices: [
-      {
-        id: 'buy',
-        effects: [
-          { kind: 'CASH', amount: -8000 },
-          {
-            kind: 'ADD_ASSET',
-            asset: { id: 'rental-apartment', nameKey: 'rental-apartment', cost: 48000, monthlyIncome: 650 },
-          },
-          {
-            kind: 'ADD_LIABILITY',
-            liability: {
-              id: 'rental-mortgage',
-              nameKey: 'rental-mortgage',
-              balance: 40000,
-              monthlyPayment: 380,
-            },
-          },
-        ],
-      },
-      { id: 'decline', effects: [] },
-    ],
-  },
-  {
-    id: 'coffee-shop-share',
-    type: 'OPPORTUNITY',
-    weight: 2,
-    choices: [
-      {
-        id: 'buy',
-        effects: [
-          { kind: 'CASH', amount: -5000 },
-          {
-            kind: 'ADD_ASSET',
-            asset: { id: 'coffee-shop', nameKey: 'coffee-shop', cost: 5000, monthlyIncome: 220 },
-          },
-        ],
-      },
-      { id: 'decline', effects: [] },
-    ],
-  },
-  {
-    id: 'garage-boxes',
-    type: 'OPPORTUNITY',
-    weight: 1,
-    choices: [
-      {
-        id: 'buy',
-        effects: [
-          { kind: 'CASH', amount: -12000 },
-          {
-            kind: 'ADD_ASSET',
-            asset: { id: 'garages', nameKey: 'garages', cost: 12000, monthlyIncome: 330 },
-          },
-        ],
-      },
-      { id: 'decline', effects: [] },
-    ],
-  },
-  {
     id: 'promotion',
     type: 'INCOME_CHANGE',
     weight: 2,

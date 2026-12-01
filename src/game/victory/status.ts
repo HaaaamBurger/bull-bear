@@ -1,9 +1,14 @@
-import { BANKRUPTCY_NEGATIVE_CASH_MONTHS, TARGET_NET_WORTH } from '../config';
-import { netWorth } from '../player/finance';
+import { BANKRUPTCY_NEGATIVE_CASH_MONTHS, MARGIN_LOAN_ID_PREFIX } from '../config';
+import { hasLeftRatRace } from '../player/finance';
 import type { Company, GameStatus, PlayerState } from '../types';
 
+// A margin loan has no monthly payment, so borrowed dividends would fake an exit from the rat race.
 export function isGoalReached(player: PlayerState, companies: Company[]): boolean {
-  return netWorth(player, companies) >= TARGET_NET_WORTH;
+  return !hasMarginLoan(player) && hasLeftRatRace(player, companies);
+}
+
+export function hasMarginLoan(player: PlayerState): boolean {
+  return player.liabilities.some((liability) => liability.id.startsWith(MARGIN_LOAN_ID_PREFIX));
 }
 
 export function isBankrupt(player: PlayerState): boolean {

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { DEALS } from '@/data/deals';
 import { LIFE_EVENTS } from '@/data/life-events';
 import { buildGame, withPlayer } from '../testing/fixtures';
 import { resolveLifeEvent } from './resolve';
 
-const apartment = LIFE_EVENTS.find((event) => event.id === 'rental-apartment')!;
+const apartment = DEALS.find((event) => event.id === 'rental-apartment')!;
 const carRepair = LIFE_EVENTS.find((event) => event.id === 'car-repair')!;
 
 describe('resolveLifeEvent', () => {

@@ -10,9 +10,15 @@ export const HUD_TEXTS: Dictionary['HUD_TEXTS'] = {
   interestRate: 'Rate',
   interestRateHint:
     'Central bank rate. It rises when inflation is high: stocks get cheaper (indebted companies most), inflation slows down and cash earns more interest.',
-  goal: 'Goal',
-  goalRemaining: 'Left',
-  goalThisMonth: 'this month',
+  goal: 'Escape the rat race',
+  goalPassive: 'Passive income',
+  goalExpenses: 'Expenses',
+  goalRemaining: 'Short by',
+  goalPerMonth: '/mo',
+  lifestyle: 'Lifestyle',
+  lifestyleHint:
+    'Frugal: living costs −15%, but breakdowns and bills happen more often. Lavish: +25%, but nasty surprises are half as likely.',
+  lifestyleLabels: { FRUGAL: 'Frugal', BALANCED: 'Normal', LAVISH: 'Lavish' },
   market: 'Market',
   finances: 'Finances',
   soundIcon: '♪',

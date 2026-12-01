@@ -1,6 +1,7 @@
-import { LIFE_EVENT_PROBABILITY } from '../config';
+import { DEAL_PROBABILITY, LIFE_EVENT_PROBABILITY } from '../config';
 import { roundMoney } from '../math';
 import { netWorth } from '../player/finance';
+import { lifeEventWeight } from '../player/lifestyle';
 import type { Rng } from '../random/rng';
 import type { GameState, LifeEvent, LifeEventChoice, LifeEventEffect } from '../types';
 
@@ -11,8 +12,13 @@ export type EventScale = {
 
 export function rollLifeEvent(state: GameState, events: LifeEvent[], rng: Rng): LifeEvent | null {
   if (events.length === 0 || !rng.chance(LIFE_EVENT_PROBABILITY)) return null;
-  const event = rng.pickWeighted(events, (candidate) => candidate.weight);
+  const event = rng.pickWeighted(events, (candidate) => lifeEventWeight(candidate, state.player.lifestyle));
   return scaleLifeEvent(event, eventScaleOf(state));
+}
+
+export function rollDeal(deals: LifeEvent[], rng: Rng): LifeEvent | null {
+  if (deals.length === 0 || !rng.chance(DEAL_PROBABILITY)) return null;
+  return rng.pickWeighted(deals, (candidate) => candidate.weight);
 }
 
 export function eventScaleOf(state: GameState): EventScale {

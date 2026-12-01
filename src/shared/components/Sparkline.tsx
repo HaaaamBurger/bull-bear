@@ -8,6 +8,7 @@ const STROKE_PADDING = 1;
 type SparklineProps = {
   values: number[];
   isRising: boolean;
+  className?: string;
 };
 
 function buildPoints(values: number[]): string {
@@ -23,11 +24,11 @@ function buildPoints(values: number[]): string {
     .join(' ');
 }
 
-export function Sparkline({ values, isRising }: SparklineProps) {
+export function Sparkline({ values, isRising, className = '' }: SparklineProps) {
   const points = useMemo(() => buildPoints(values), [values]);
   return (
     <svg
-      className={`${styles.sparkline} ${isRising ? styles.rising : styles.falling}`}
+      className={`${styles.sparkline} ${isRising ? styles.rising : styles.falling} ${className}`}
       viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
       preserveAspectRatio="none"
       aria-hidden="true"

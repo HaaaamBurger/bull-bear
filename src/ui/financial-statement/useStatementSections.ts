@@ -4,6 +4,7 @@ import {
   dividendTax,
   holdingDividend,
   holdingValue,
+  lifestyleAdjustment,
   type Company,
   type PlayerState,
 } from '@/game';
@@ -58,7 +59,13 @@ function buildExpenseRows(player: PlayerState, companies: Company[]): StatementR
     label: `${t().STATEMENT_TEXTS.paymentOf}: ${ledgerName(liability.nameKey)}`,
     amount: Math.min(liability.monthlyPayment, liability.balance),
   }));
-  return [...living, ...payments, ...buildDividendTaxRows(player, companies)];
+  return [...living, ...buildLifestyleRows(player), ...payments, ...buildDividendTaxRows(player, companies)];
+}
+
+function buildLifestyleRows(player: PlayerState): StatementRow[] {
+  const adjustment = lifestyleAdjustment(player);
+  if (adjustment === 0) return [];
+  return [{ id: 'lifestyle', label: t().STATEMENT_TEXTS.lifestyleAdjustment, amount: adjustment }];
 }
 
 function buildAssetRows(player: PlayerState, companies: Company[]): StatementRow[] {

@@ -9,6 +9,7 @@ const PLACEHOLDERS = {
   expected: '{expected}',
   cash: '{cash}',
   expense: '{expense}',
+  income: '{income}',
 } as const;
 const EPS_DECIMALS = 2;
 
@@ -49,11 +50,20 @@ function choiceExpenseAmount(choice: LifeEventChoice): number {
   );
 }
 
+function choiceNetIncome(choice: LifeEventChoice): number {
+  return choice.effects.reduce((sum, effect) => {
+    if (effect.kind === 'ADD_ASSET') return sum + effect.asset.monthlyIncome;
+    if (effect.kind === 'ADD_LIABILITY') return sum - effect.liability.monthlyPayment;
+    return sum;
+  }, 0);
+}
+
 function fillChoiceAmounts(label: string, choice: LifeEventChoice | undefined): string {
   if (!choice) return label;
   return label
     .replaceAll(PLACEHOLDERS.cash, formatMoney(Math.abs(choiceCashAmount(choice))))
-    .replaceAll(PLACEHOLDERS.expense, formatMoney(choiceExpenseAmount(choice)));
+    .replaceAll(PLACEHOLDERS.expense, formatMoney(choiceExpenseAmount(choice)))
+    .replaceAll(PLACEHOLDERS.income, formatMoney(choiceNetIncome(choice)));
 }
 
 function earningsTemplate(tone: NewsTone): string {

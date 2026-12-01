@@ -1,14 +1,18 @@
+import { DRAWDOWN_REFERENCE_FLOOR } from '../config';
 import { roundMoney } from '../math';
-import { netWorth } from '../player/finance';
+import { goalProgress, netWorth, passiveIncome, totalExpenses } from '../player/finance';
 import type { GameState, RunRecord } from '../types';
-import { computeScore } from './score';
+import { computeScoreBreakdown, type ScoreBreakdown } from './score';
 
 export type RunStats = {
   monthsPlayed: number;
   netWorth: number;
   maxDrawdown: number;
+  drawdownRatio: number;
+  goalProgress: number;
   indexReturn: number;
   score: number;
+  scoreBreakdown: ScoreBreakdown;
 };
 
 export function createRunRecord(state: Pick<GameState, 'player' | 'market'>): RunRecord {
@@ -33,23 +37,35 @@ export function maxDrawdown(history: readonly number[]): number {
   return roundMoney(deepest);
 }
 
+export function drawdownRatio(history: readonly number[]): number {
+  const peak = Math.max(DRAWDOWN_REFERENCE_FLOOR, ...history);
+  return maxDrawdown(history) / peak;
+}
+
 export function indexReturn(startValue: number, endValue: number): number {
   return startValue > 0 ? endValue / startValue - 1 : 0;
 }
 
 export function computeRunStats(state: GameState): RunStats {
-  const worth = netWorth(state.player, state.market.companies);
-  const drawdown = maxDrawdown([...state.run.netWorthHistory, worth]);
+  const { player, market } = state;
+  const worth = netWorth(player, market.companies);
+  const history = [...state.run.netWorthHistory, worth];
+  const progress = goalProgress(passiveIncome(player, market.companies), totalExpenses(player));
+  const ratio = drawdownRatio(history);
+  const breakdown = computeScoreBreakdown({
+    goalProgress: progress,
+    drawdownRatio: ratio,
+    monthsPlayed: state.month,
+    isWon: state.status === 'WON',
+  });
   return {
     monthsPlayed: state.month,
     netWorth: worth,
-    maxDrawdown: drawdown,
-    indexReturn: indexReturn(state.run.startIndexValue, state.market.index.value),
-    score: computeScore({
-      netWorth: worth,
-      maxDrawdown: drawdown,
-      monthsPlayed: state.month,
-      isWon: state.status === 'WON',
-    }),
+    maxDrawdown: maxDrawdown(history),
+    drawdownRatio: ratio,
+    goalProgress: progress,
+    indexReturn: indexReturn(state.run.startIndexValue, market.index.value),
+    score: breakdown.total,
+    scoreBreakdown: breakdown,
   };
 }

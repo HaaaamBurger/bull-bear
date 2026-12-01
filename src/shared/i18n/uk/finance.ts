@@ -18,6 +18,7 @@ export const STATEMENT_TEXTS = {
   dividendsOf: 'Дивіденди',
   dividendTax: 'Податок на дивіденди',
   paymentOf: 'Платіж',
+  lifestyleAdjustment: 'Стиль життя',
   repay: 'Погасити',
   openFull: 'Повна картка',
   close: 'Закрити',

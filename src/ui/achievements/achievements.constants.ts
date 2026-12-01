@@ -13,7 +13,7 @@ export const ACHIEVEMENT_LOOKS: Record<AchievementId, AchievementLook> = {
   DIVERSIFIED: { glyph: '▦', tier: 'bronze' },
   DAILY_FINISHER: { glyph: '◷', tier: 'bronze' },
   DEBT_FREE: { glyph: '✓', tier: 'silver' },
-  PASSIVE_COVERS_EXPENSES: { glyph: '∞', tier: 'silver' },
+  DEAL_MAKER: { glyph: '⌂', tier: 'silver' },
   FAST_WIN: { glyph: '»', tier: 'gold' },
   MASTER_SCORE: { glyph: '★', tier: 'gold' },
 };

@@ -2,7 +2,7 @@ import { clearMonthlyForecast, settleCardEffects } from '../cards/card-effects';
 import { drawPaydayCard } from '../cards/hand';
 import { absoluteTick, isLastTickOfDay, isLastTickOfMonth } from '../clock';
 import { applyMonthlyEconomy } from '../economy/monthly-economy';
-import { rollLifeEvent } from '../life-events/roll';
+import { rollDeal, rollLifeEvent } from '../life-events/roll';
 import { settleMonth } from '../player/monthly-cash';
 import { createRng, type Rng } from '../random/rng';
 import { recordMonthlyNetWorth } from '../records/run-stats';
@@ -50,6 +50,7 @@ function closeMonth(state: GameState, closedMonth: number, catalog: GameCatalog,
     closedMonth,
     rng,
   );
-  const withEvent = { ...settled, pendingLifeEvent: rollLifeEvent(settled, catalog.lifeEvents, rng) };
+  const pendingLifeEvent = rollLifeEvent(settled, catalog.lifeEvents, rng) ?? rollDeal(catalog.deals, rng);
+  const withEvent = { ...settled, pendingLifeEvent };
   return clearMonthlyForecast(drawPaydayCard(withEvent, closedMonth, rng));
 }

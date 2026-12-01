@@ -3,6 +3,7 @@ import { roundMoney, sumBy } from '../math';
 import type { Liability, MarketState, MonthlySettlement, PlayerState } from '../types';
 import { dividendTax } from '../economy/taxes';
 import { assetIncome, dividendIncome } from './finance';
+import { livingExpenses as lifestyleLivingExpenses } from './lifestyle';
 
 export type SettlementResult = {
   player: PlayerState;
@@ -36,7 +37,7 @@ function buildSettlement(player: PlayerState, market: SettlementMarket, month: n
   const interest = cashInterest(player.cash, market.interestRate);
   const tax = dividendTax(dividends);
   const otherIncome = assetIncome(player);
-  const livingExpenses = sumBy(player.expenses, (expense) => expense.amount);
+  const livingExpenses = lifestyleLivingExpenses(player);
   const liabilityPayments = sumBy(player.liabilities, paymentOf);
   return {
     month,

@@ -5,7 +5,7 @@ import {
   DAYS_PER_MONTH,
   HISTORY_MONTHS,
   MIN_PRICE,
-  TARGET_NET_WORTH,
+  MARGIN_LOAN_ID_PREFIX,
   TICKS_PER_DAY,
   TICKS_PER_MONTH,
 } from '../config';
@@ -102,17 +102,27 @@ describe('advanceTick', () => {
     expect(advanceTick(game, DEFAULT_CATALOG)).toBe(game);
   });
 
-  it('declares victory at the end of the day when net worth reaches the target', () => {
-    const game = withPlayer(buildGame(), { cash: TARGET_NET_WORTH * 2 });
+  it('declares victory at the end of the day when passive income covers expenses', () => {
+    const game = withPlayer(buildGame(), {
+      otherAssets: [{ id: 'biz', nameKey: 'biz', cost: 0, monthlyIncome: 100_000 }],
+    });
     const beforeDayEnds = advanceTicks(game, DEFAULT_CATALOG, TICKS_PER_DAY - 1);
     expect(beforeDayEnds.status).toBe('PLAYING');
     expect(advanceTick(beforeDayEnds, DEFAULT_CATALOG).status).toBe('WON');
   });
 
-  it('does not win on passive income alone', () => {
+  it('does not win while a margin loan is outstanding', () => {
     const game = withPlayer(buildGame(), {
       otherAssets: [{ id: 'biz', nameKey: 'biz', cost: 0, monthlyIncome: 100_000 }],
+      liabilities: [
+        { id: `${MARGIN_LOAN_ID_PREFIX}1`, nameKey: 'margin-loan', balance: 5000, monthlyPayment: 0 },
+      ],
     });
+    expect(advanceTicks(game, DEFAULT_CATALOG, TICKS_PER_DAY).status).toBe('PLAYING');
+  });
+
+  it('does not win on net worth alone', () => {
+    const game = withPlayer(buildGame(), { cash: 1_000_000 });
     expect(advanceTicks(game, DEFAULT_CATALOG, TICKS_PER_DAY).status).toBe('PLAYING');
   });
 

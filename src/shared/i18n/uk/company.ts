@@ -110,3 +110,12 @@ export const BOARD_TEXTS = {
     BUYBACK: 'Викуп акцій',
   },
 } as const;
+
+export const DRIVER_TEXTS = {
+  title: (days: number) => `Чому ціна змінилась за ${days} дн.`,
+  phase: (phase: string) => `Фаза ринку: ${phase}`,
+  undervalued: 'Акція дешевша за справедливу ціну — її підтягує вгору',
+  overvalued: 'Акція дорожча за справедливу ціну — її тягне вниз',
+  noise: 'Випадкові коливання ринку',
+  quiet: 'Ціна майже не рухалась',
+} as const;

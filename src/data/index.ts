@@ -1,5 +1,6 @@
 import type { GameCatalog } from '@/game/types';
 import { COMPANY_SEEDS } from './companies';
+import { DEALS } from './deals';
 import { LIFE_EVENTS } from './life-events';
 import { NEWS_TEMPLATES } from './news-templates';
 import { PROFESSIONS } from './professions';
@@ -11,4 +12,5 @@ export const DEFAULT_CATALOG: GameCatalog = {
   professions: PROFESSIONS,
   newsTemplates: NEWS_TEMPLATES,
   lifeEvents: LIFE_EVENTS,
+  deals: DEALS,
 };

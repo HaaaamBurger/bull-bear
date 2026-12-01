@@ -18,6 +18,7 @@ export const STATEMENT_TEXTS: Dictionary['STATEMENT_TEXTS'] = {
   dividendTax: 'Dividend tax',
   dividendsOf: 'Dividends',
   paymentOf: 'Payment',
+  lifestyleAdjustment: 'Lifestyle',
   repay: 'Pay off',
   openFull: 'Full statement',
   close: 'Close',

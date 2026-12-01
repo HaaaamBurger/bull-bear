@@ -74,3 +74,7 @@ export const INDEX_FUND_UNITS = 2_500_000_000;
 export const DAILY_TURNOVER = 0.004;
 export const PRICE_IMPACT_COEFFICIENT = 0.02;
 export const MAX_PRICE_IMPACT = 0.5;
+
+export const PRICE_DRIVER_WINDOW_DAYS = 5;
+export const PRICE_DRIVER_LIMIT = 3;
+export const PRICE_DRIVER_MIN_EFFECT = 0.002;

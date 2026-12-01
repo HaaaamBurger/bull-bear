@@ -7,6 +7,7 @@ import * as finance from './finance';
 import * as hud from './hud';
 import * as market from './market';
 import * as news from './news';
+import * as onboarding from './onboarding';
 import * as records from './records';
 import * as start from './start';
 import * as tips from './tips';
@@ -23,4 +24,5 @@ export const en: Dictionary = {
   ...catalog,
   ...cards,
   ...records,
+  ...onboarding,
 };

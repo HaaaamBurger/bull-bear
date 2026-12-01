@@ -1,7 +1,7 @@
 import { StatLine } from '@/shared/components';
 import { t } from '@/shared/i18n';
 import { formatMoney, formatSignedPercent, toneOf } from '@/shared/format';
-import styles from './Screens.module.css';
+import { ResultCard } from './results/ResultCard';
 import { TradeLine } from './TradeLine';
 import type { GameOverStats } from './useGameOverStats';
 
@@ -13,8 +13,7 @@ export function GameOverStatsPanel({ stats }: GameOverStatsPanelProps) {
   const texts = t().GAME_OVER_TEXTS;
   const { run } = stats;
   return (
-    <div className={styles.stats}>
-      <StatLine label={texts.score} value={run.score} isTotal />
+    <ResultCard title={texts.statsTitle}>
       <StatLine label={texts.monthsPlayed} value={run.monthsPlayed} />
       <StatLine label={texts.netWorth} value={formatMoney(run.netWorth)} tone={toneOf(run.netWorth)} />
       <StatLine label={texts.passiveIncome} value={formatMoney(stats.passiveIncome)} tone="up" />
@@ -30,6 +29,6 @@ export function GameOverStatsPanel({ stats }: GameOverStatsPanelProps) {
       />
       <TradeLine label={texts.bestTrade} trade={stats.bestTrade} />
       <TradeLine label={texts.worstTrade} trade={stats.worstTrade} />
-    </div>
+    </ResultCard>
   );
 }

@@ -1,3 +1,4 @@
+import { DEFAULT_LIFESTYLE } from '../config';
 import type { PlayerCards, PlayerState, Profession } from '../types';
 
 export function createPlayer(profession: Profession): PlayerState {
@@ -11,6 +12,7 @@ export function createPlayer(profession: Profession): PlayerState {
     otherAssets: [],
     closedTrades: [],
     monthsWithNegativeCash: 0,
+    lifestyle: DEFAULT_LIFESTYLE,
     cards: createEmptyCards(),
     boardDecisions: [],
   };

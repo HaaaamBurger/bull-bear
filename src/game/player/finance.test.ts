@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { TARGET_NET_WORTH } from '../config';
 import { buildCompany, buildPlayer } from '../testing/fixtures';
 import { computeFinancialSummary } from './finance';
 
@@ -27,10 +26,11 @@ describe('computeFinancialSummary', () => {
     expect(computeFinancialSummary(player, [crashed]).dividendIncome).toBe(5);
   });
 
-  it('reports goal progress as net worth over the target', () => {
+  it('reports goal progress as passive income over expenses', () => {
     const player = buildPlayer({
-      cash: TARGET_NET_WORTH / 2 + 500,
+      expenses: [{ id: 'rent', nameKey: 'rent', amount: 800 }],
       liabilities: [{ id: 'loan', nameKey: 'loan', balance: 500, monthlyPayment: 200 }],
+      otherAssets: [{ id: 'biz', nameKey: 'biz', cost: 0, monthlyIncome: 500 }],
     });
     expect(computeFinancialSummary(player, [company]).goalProgress).toBeCloseTo(0.5);
   });

@@ -24,7 +24,7 @@ import { drawCard } from './hand';
 import { playCard } from './play-card';
 
 const COMPANY_ID = 'nova';
-const CALM_CATALOG = { ...DEFAULT_CATALOG, lifeEvents: [] };
+const CALM_CATALOG = { ...DEFAULT_CATALOG, lifeEvents: [], deals: [] };
 const SAMPLE_SIZE = 400;
 const ACCURACY_TOLERANCE = 0.08;
 

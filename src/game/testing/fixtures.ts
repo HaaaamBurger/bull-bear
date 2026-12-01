@@ -21,6 +21,7 @@ export function buildPlayer(overrides: Partial<PlayerState> = {}): PlayerState {
     otherAssets: [],
     closedTrades: [],
     monthsWithNegativeCash: 0,
+    lifestyle: 'BALANCED',
     cards: createEmptyCards(),
     boardDecisions: [],
     ...overrides,

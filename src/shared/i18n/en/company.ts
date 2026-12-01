@@ -109,3 +109,12 @@ export const BOARD_TEXTS: Dictionary['BOARD_TEXTS'] = {
     BUYBACK: 'Buy back shares',
   },
 };
+
+export const DRIVER_TEXTS: Dictionary['DRIVER_TEXTS'] = {
+  title: (days: number) => `Why the price moved over ${days} days`,
+  phase: (phase: string) => `Market phase: ${phase}`,
+  undervalued: 'Trades below fair value — pulled upward',
+  overvalued: 'Trades above fair value — pulled downward',
+  noise: 'Random market swings',
+  quiet: 'The price barely moved',
+};

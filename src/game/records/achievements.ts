@@ -1,5 +1,4 @@
-import { DIVERSIFIED_HOLDINGS, FAST_WIN_MONTHS, MASTER_SCORE } from '../config';
-import { passiveIncome, totalExpenses } from '../player/finance';
+import { DEAL_MAKER_ASSETS, DIVERSIFIED_HOLDINGS, FAST_WIN_MONTHS, MASTER_SCORE } from '../config';
 import type { GameState } from '../types';
 import type { RunStats } from './run-stats';
 
@@ -7,7 +6,7 @@ export const ACHIEVEMENT_IDS = [
   'FIRST_WIN',
   'FAST_WIN',
   'DEBT_FREE',
-  'PASSIVE_COVERS_EXPENSES',
+  'DEAL_MAKER',
   'BOARD_MEMBER',
   'DIVERSIFIED',
   'DAILY_FINISHER',
@@ -24,8 +23,7 @@ const ACHIEVEMENT_CHECKS: Record<AchievementId, AchievementCheck> = {
   FIRST_WIN: (state) => isWon(state),
   FAST_WIN: (state, stats) => isWon(state) && stats.monthsPlayed <= FAST_WIN_MONTHS,
   DEBT_FREE: (state) => isWon(state) && state.player.liabilities.length === 0,
-  PASSIVE_COVERS_EXPENSES: (state) =>
-    passiveIncome(state.player, state.market.companies) >= totalExpenses(state.player),
+  DEAL_MAKER: (state) => state.player.otherAssets.length >= DEAL_MAKER_ASSETS,
   BOARD_MEMBER: (state) => state.player.boardDecisions.length > 0,
   DIVERSIFIED: (state) => state.player.holdings.length >= DIVERSIFIED_HOLDINGS,
   DAILY_FINISHER: (state) => state.challenge !== null,

@@ -9,3 +9,4 @@ export * from './tips';
 export * from './catalog';
 export * from './cards';
 export * from './records';
+export * from './onboarding';
